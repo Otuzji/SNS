@@ -1,0 +1,46 @@
+:root{
+--font-display:'Montserrat',system-ui,sans-serif;--font-body:'Open Sans',system-ui,sans-serif;--font-mono:'IBM Plex Mono',ui-monospace,monospace;
+--fw-regular:400; /* @kind font */
+--fw-medium:500; /* @kind font */
+--fw-semibold:600; /* @kind font */
+--fw-bold:700; /* @kind font */
+--fw-black:800; /* @kind font */
+/* Display / headings — Montserrat, tight leading, slight negative tracking */
+--fs-display-1:64px;
+--lh-display-1:1.02; /* @kind font */
+--ls-display-1:-.02em; /* @kind font */
+--fs-display-2:48px;
+--lh-display-2:1.06; /* @kind font */
+--ls-display-2:-.015em; /* @kind font */
+--fs-h1:36px;
+--lh-h1:1.12; /* @kind font */
+--ls-h1:-.01em; /* @kind font */
+--fs-h2:28px;
+--lh-h2:1.18; /* @kind font */
+--ls-h2:-.005em; /* @kind font */
+--fs-h3:22px;
+--lh-h3:1.26; /* @kind font */
+--ls-h3:0em; /* @kind font */
+--fs-h4:18px;
+--lh-h4:1.34; /* @kind font */
+--ls-h4:0em; /* @kind font */
+/* Body — Open Sans */
+--fs-body-lg:18px;
+--lh-body-lg:1.62; /* @kind font */
+--fs-body:16px;
+--lh-body:1.62; /* @kind font */
+--fs-body-sm:14px;
+--lh-body-sm:1.55; /* @kind font */
+--fs-caption:13px;
+--lh-caption:1.45; /* @kind font */
+/* Eyebrow / label — uppercase Montserrat with wide tracking, the brand's signature */
+--fs-eyebrow:12px;
+--ls-eyebrow:.16em; /* @kind font */
+--lh-eyebrow:1.2; /* @kind font */
+--fs-label:13px;
+--ls-label:.02em; /* @kind font */
+/* Mono — specs, unit numbers, pressures */
+--fs-mono:14px;
+--ls-mono:.01em; /* @kind font */
+--text-measure:66ch; /* @kind spacing */
+}

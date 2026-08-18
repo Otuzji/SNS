@@ -1,0 +1,23 @@
+/* SNS colour system. Base scales first, semantic aliases at the bottom. */
+:root{
+/* Navy — from the logo mark (#060045 sampled from Logo_blue.png) */
+--navy-950:#03002B;--navy-900:#060045;--navy-800:#0C0A5E;--navy-700:#151379;--navy-600:#221F96;--navy-500:#3A36B4;--navy-300:#8C8AD6;--navy-100:#DEDDF2;--navy-050:#F1F1FA;
+/* Nitrogen Blue — the truck blue, used for links, active states, data */
+--blue-700:#12459E;--blue-600:#1B57C4;--blue-500:#2E6FE0;--blue-300:#8CB2F2;--blue-100:#DCE8FC;
+/* Safety Orange — accent, CTAs, warnings */
+--orange-700:#C24A05;--orange-600:#E25A07;--orange-500:#F5741A;--orange-300:#FBB07A;--orange-100:#FEEADB;
+/* Steel neutrals — #4D4D4D is the brand grey logo lockup */
+--steel-950:#111214;--steel-900:#1B1D20;--steel-800:#2A2D31;--steel-700:#3C4045;--steel-600:#4D4D4D;--steel-500:#6B7076;--steel-400:#8D9298;--steel-300:#B4B8BD;--steel-200:#D6D9DC;--steel-150:#E4E7EA;--steel-100:#EFF1F3;--steel-050:#F7F8F9;--white:#FFFFFF;
+/* Semantic status */
+--green-600:#137A4A;--green-100:#DCF2E7;--amber-600:#B37400;--amber-100:#FDF0D3;--red-600:#C0261F;--red-100:#FBE2E0;
+
+/* ---- Semantic aliases ---- */
+--brand:var(--navy-900);--brand-deep:var(--navy-950);--brand-accent:var(--orange-600);--brand-blue:var(--blue-600);
+--text-strong:var(--navy-900);--text-body:var(--steel-700);--text-muted:var(--steel-500);--text-inverse:var(--white);--text-inverse-muted:rgba(255,255,255,.72);--text-link:var(--blue-700);--text-on-accent:var(--white);
+--surface-page:var(--white);--surface-subtle:var(--steel-050);--surface-card:var(--white);--surface-sunken:var(--steel-100);--surface-dark:var(--navy-900);--surface-darker:var(--navy-950);--surface-charcoal:var(--steel-900);--surface-accent:var(--orange-600);
+--border-subtle:var(--steel-150);--border-default:var(--steel-200);--border-strong:var(--steel-400);--border-dark:rgba(255,255,255,.16);--border-focus:var(--blue-500);
+--status-ok-fg:var(--green-600);--status-ok-bg:var(--green-100);--status-warn-fg:var(--amber-600);--status-warn-bg:var(--amber-100);--status-danger-fg:var(--red-600);--status-danger-bg:var(--red-100);--status-info-fg:var(--blue-700);--status-info-bg:var(--blue-100);
+/* Photo treatments: cold, high-contrast field photography */
+--scrim-dark:linear-gradient(180deg,rgba(3,0,43,.15) 0%,rgba(3,0,43,.78) 100%); /* @kind color */
+--scrim-side:linear-gradient(90deg,rgba(3,0,43,.88) 0%,rgba(3,0,43,.55) 52%,rgba(3,0,43,0) 100%); /* @kind color */
+}
