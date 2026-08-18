@@ -1109,6 +1109,8 @@ Object.assign(__ds_scope, { Field });
 try { (() => {
 const controlStyle = (invalid, focus) => ({
   width: '100%',
+  minWidth: 0,
+  maxWidth: '100%',
   height: 'var(--control-h-md)',
   padding: '0 var(--space-4)',
   fontFamily: 'var(--font-body)',
