@@ -1,4 +1,4 @@
-const {SectionHeading, Field, Input, Textarea, Select, Checkbox, RadioGroup, Button, Card, Icon, Dialog, Toast} = window.SuperiorNitrogenServiceDesignSystem_483eb9;
+const {SectionHeading, Field, Input, Textarea, Select, Checkbox, RadioGroup, Button, Card, Icon, Dialog, Toast, Alert} = window.SuperiorNitrogenServiceDesignSystem_483eb9;
 
 function ContactSection({t}) {
   const C=window.SNS_CONTACT;
@@ -9,14 +9,48 @@ function ContactSection({t}) {
   const [scope, setScope] = React.useState(t.f.onshore);
   const [confirm, setConfirm] = React.useState(false);
   const [sent, setSent] = React.useState(false);
+  const [challenge, setChallenge] = React.useState(()=>({a:1+Math.floor(Math.random()*8), b:1+Math.floor(Math.random()*8)}));
+  const [captchaAnswer, setCaptchaAnswer] = React.useState('');
+  const [captchaError, setCaptchaError] = React.useState(false);
+  const [cooldown, setCooldown] = React.useState(false);
+  const hpRef = React.useRef(null);
+  const mountedAtRef = React.useRef(Date.now());
   React.useEffect(()=>{setScope(t.f.onshore)},[t]);
+
+  const onSubmit = e => {
+    e.preventDefault();
+    setCooldown(false);
+    // Honeypot: real visitors never see or fill this field — bots that auto-fill every input do.
+    if (hpRef.current && hpRef.current.value) return;
+    // Time trap: a human needs at least a couple of seconds to reach and fill this form.
+    if (Date.now() - mountedAtRef.current < 2000) return;
+    if (parseInt(captchaAnswer, 10) !== challenge.a + challenge.b) {
+      setCaptchaError(true);
+      setCaptchaAnswer('');
+      setChallenge({a:1+Math.floor(Math.random()*8), b:1+Math.floor(Math.random()*8)});
+      return;
+    }
+    const last = parseInt(localStorage.getItem('sns_last_submit') || '0', 10);
+    if (Date.now() - last < 60000) {
+      setCooldown(true);
+      return;
+    }
+    setCaptchaError(false);
+    localStorage.setItem('sns_last_submit', String(Date.now()));
+    setConfirm(true);
+  };
+
   return (
     <section id="contact" style={{background:'var(--surface-charcoal)',padding:'var(--section-y-tight) 0'}}>
       <div style={{maxWidth:'var(--max-width)',margin:'0 auto',padding:`0 ${px}px`}}>
         <SectionHeading onDark eyebrow={t.contactEyebrow} title={t.contactTitle} lede={t.contactLede}/>
         <div style={{display:'grid',gridTemplateColumns:isTablet?'1fr':'1.4fr 1fr',gap:isTablet?32:48,marginTop:40}}>
           <Card padding={isMobile?'var(--space-5)':'var(--space-8)'}>
-            <form onSubmit={e=>{e.preventDefault();setConfirm(true)}} style={{display:'grid',gridTemplateColumns:isMobile?'1fr':'1fr 1fr',gap:20}}>
+            <form onSubmit={onSubmit} style={{display:'grid',gridTemplateColumns:isMobile?'1fr':'1fr 1fr',gap:20}}>
+              <div style={{position:'absolute',width:1,height:1,overflow:'hidden',clip:'rect(0 0 0 0)',whiteSpace:'nowrap'}} aria-hidden="true">
+                <label htmlFor="website">Website</label>
+                <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" ref={hpRef}/>
+              </div>
               <Field label={t.f.company} required htmlFor="co"><Input id="co"/></Field>
               <Field label={t.f.contact} required><Input/></Field>
               <Field label={t.f.phone} required><Input type="tel" placeholder={C.tel}/></Field>
@@ -26,7 +60,11 @@ function ContactSection({t}) {
               <Field label={t.f.start}><Input type="date"/></Field>
               <Field label={t.f.scope} style={{gridColumn:isMobile?'auto':'span 2'}}><RadioGroup options={[t.f.onshore,t.f.offshore]} value={scope} onChange={setScope} direction="row"/></Field>
               <Field label={t.f.scopeWork} style={{gridColumn:isMobile?'auto':'span 2'}}><Textarea rows={5} placeholder={t.f.scopePh}/></Field>
+              <Field label={`${t.f.captchaLabel}: ${challenge.a} + ${challenge.b} = ?`} required error={captchaError?t.f.captchaError:undefined}>
+                <Input value={captchaAnswer} onChange={e=>{setCaptchaAnswer(e.target.value);setCaptchaError(false)}} inputMode="numeric" autoComplete="off" style={{maxWidth:120}}/>
+              </Field>
               <div style={{gridColumn:isMobile?'auto':'span 2',display:'flex',flexDirection:'column',gap:18}}>
+                {cooldown && <Alert tone="warn">{t.f.cooldown}</Alert>}
                 <Checkbox label={t.f.sour}/>
                 <Button type="submit" size="lg" iconRight={<Icon name="arrow-right" size={18}/>}>{t.f.send}</Button>
               </div>

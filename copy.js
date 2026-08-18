@@ -41,7 +41,7 @@ window.SNS_COPY = {
     contactEyebrow:'Connect with us',
     contactTitle:'Tell us the scope',
     contactLede:'Call dispatch or send the details and we will confirm the crew.',
-    f:{company:'Company',contact:'Contact name',phone:'Phone',email:'Email',service:'Service line',servicePh:'Select a service',location:'Site location',locationHint:'Nearest town or LSD',start:'Start date',scope:'Scope',scopeWork:'Scope of work',scopePh:'Dates, personnel needed, special tickets',sour:'Sour service (H2S) site',send:'Send request',onshore:'Onshore',offshore:'Offshore',required:'Required'},
+    f:{company:'Company',contact:'Contact name',phone:'Phone',email:'Email',service:'Service line',servicePh:'Select a service',location:'Site location',locationHint:'Nearest town or LSD',start:'Start date',scope:'Scope',scopeWork:'Scope of work',scopePh:'Dates, personnel needed, special tickets',sour:'Sour service (H2S) site',send:'Send request',onshore:'Onshore',offshore:'Offshore',required:'Required',captchaLabel:'Quick check',captchaError:'That answer isn’t right — try again.',cooldown:'You already sent a request recently. Please wait a minute before sending another.'},
     dispatch:'Dispatch', tel:'TEL', mail:'MAIL', region:'Alberta, Canada',
     next:'What happens next',
     nextSteps:['Dispatch calls to confirm scope and dates.','We name the crew and units assigned.','Tickets and documentation go out before mobilization.'],
@@ -50,7 +50,7 @@ window.SNS_COPY = {
     cancel:'Cancel',
     toastTitle:'Request sent', toastMsg:'Dispatch will call you shortly.',
     footerBlurb:'Superior Nitrogen Service is a growing leader in providing top quality personnel for the oil and gas industry.',
-    footerCols:[['Company',['About us','Services','News & publications']],['Services',['Project management','Supervision - fracturing operations','Supervision - plant and pipeline','Logistic support and management']]],
+    footerCols:[['Company',['About us','Services','News & publications']]],
     rights:'© 2026 Superior Nitrogen Service'
   },
   fr: {
@@ -94,7 +94,7 @@ window.SNS_COPY = {
     contactEyebrow:'Contactez-nous',
     contactTitle:'Décrivez-nous la portée',
     contactLede:'Appelez la répartition ou envoyez les détails et nous confirmerons l’équipe.',
-    f:{company:'Entreprise',contact:'Personne-ressource',phone:'Téléphone',email:'Courriel',service:'Secteur de service',servicePh:'Choisir un service',location:'Emplacement du site',locationHint:'Ville la plus proche ou LSD',start:'Date de début',scope:'Portée',scopeWork:'Description des travaux',scopePh:'Dates, personnel requis, accréditations particulières',sour:'Site en service acide (H2S)',send:'Envoyer la demande',onshore:'À terre',offshore:'En mer',required:'Obligatoire'},
+    f:{company:'Entreprise',contact:'Personne-ressource',phone:'Téléphone',email:'Courriel',service:'Secteur de service',servicePh:'Choisir un service',location:'Emplacement du site',locationHint:'Ville la plus proche ou LSD',start:'Date de début',scope:'Portée',scopeWork:'Description des travaux',scopePh:'Dates, personnel requis, accréditations particulières',sour:'Site en service acide (H2S)',send:'Envoyer la demande',onshore:'À terre',offshore:'En mer',required:'Obligatoire',captchaLabel:'Vérification rapide',captchaError:'Ce n’est pas la bonne réponse — réessayez.',cooldown:'Vous avez déjà envoyé une demande récemment. Merci de patienter une minute avant d’en envoyer une autre.'},
     dispatch:'Répartition', tel:'TÉL', mail:'COURRIEL', region:'Alberta, Canada',
     next:'Les prochaines étapes',
     nextSteps:['La répartition appelle pour confirmer la portée et les dates.','Nous nommons l’équipe et les unités affectées.','Accréditations et documents sont transmis avant la mobilisation.'],
@@ -103,10 +103,19 @@ window.SNS_COPY = {
     cancel:'Annuler',
     toastTitle:'Demande envoyée', toastMsg:'La répartition vous appellera sous peu.',
     footerBlurb:'Superior Nitrogen Service est un chef de file en croissance dans la fourniture de personnel de première qualité pour l’industrie pétrolière et gazière.',
-    footerCols:[['Entreprise',['À propos','Services','Actualités et publications']],['Services',['Gestion de projet','Supervision — opérations de fracturation','Supervision — usine et pipeline','Soutien et gestion logistique']]],
+    footerCols:[['Entreprise',['À propos','Services','Actualités et publications']]],
     rights:'© 2026 Superior Nitrogen Service'
   }
 };
-window.SNS_CONTACT = {tel:'403.598.4077', telHref:'tel:+14035984077', mail:'info@superiorn2.com'};
+// Contact details are stored as char codes, not literal strings, so plain-text scrapers
+// reading this file directly can't harvest an email address or phone number from it.
+(function(){
+  var d=function(a){return String.fromCharCode.apply(null,a)};
+  window.SNS_CONTACT = {
+    tel: d([52,48,51,46,53,57,56,46,52,48,55,55]),
+    telHref: d([116,101,108,58,43,49,52,48,51,53,57,56,52,48,55,55]),
+    mail: d([105,110,102,111,64,115,117,112,101,114,105,111,114,110,50,46,99,111,109])
+  };
+})();
 window.SNS_SERVICE_IMAGES = ['services/project-management.jpg','services/fracturing.jpg','services/plant-pipeline.jpg','photos/IMG_7423.jpg','services/pump-operators.jpg','services/bulk-transport.jpg'];
 window.SNS_NEWS_IMAGES = ['photos/nitrogen-trucks-tanks-2.jpg','photos/logo_caoec.png'];

@@ -87,29 +87,30 @@ function SiteFooter({t}) {
   const C=window.SNS_CONTACT;
   const w=useViewport();
   const isMobile=w<=760;
-  const isTablet=w<=1024;
   const px=w<=480?20:w<=980?28:50;
   return (
     <footer style={{background:'var(--navy-950)',padding:'56px 0 28px'}}>
-      <div style={{maxWidth:'var(--max-width)',margin:'0 auto',padding:`0 ${px}px`,display:'grid',gridTemplateColumns:isMobile?'1fr':isTablet?'1fr 1fr':'2fr 1fr 1fr 1.4fr',gap:40}}>
-        <div style={{display:'flex',flexDirection:'column',alignItems:'flex-start',gap:16,gridColumn:isMobile?'auto':isTablet?'span 2':'auto'}}>
+      <div style={{maxWidth:'var(--max-width)',margin:'0 auto',padding:`0 ${px}px`,display:'flex',flexDirection:isMobile?'column':'row',justifyContent:'space-between',flexWrap:'wrap',gap:isMobile?36:40}}>
+        <div style={{display:'flex',flexDirection:'column',alignItems:'flex-start',gap:16,maxWidth:340}}>
           <img src="./assets/logos/mark-white-sm.png" alt="Superior Nitrogen Service" style={{height:44,width:'auto',display:'block'}}/>
-          <p style={{fontSize:14,lineHeight:1.7,color:'var(--text-inverse-muted)',maxWidth:330}}>{t.footerBlurb}</p>
+          <p style={{fontSize:14,lineHeight:1.7,color:'var(--text-inverse-muted)'}}>{t.footerBlurb}</p>
         </div>
-        {t.footerCols.map(([title,items])=>(
-          <div key={title} style={{display:'flex',flexDirection:'column',gap:12}}>
-            <span style={{fontFamily:'var(--font-display)',fontSize:12,letterSpacing:'.16em',textTransform:'uppercase',fontWeight:700,color:'var(--orange-500)'}}>{title}</span>
-            {items.map(i=>(<a key={i} href="#" onClick={e=>e.preventDefault()} style={{border:'none',fontSize:14,color:'var(--text-inverse-muted)'}}>{i}</a>))}
-          </div>
-        ))}
-        <div style={{display:'flex',flexDirection:'column',gap:10}}>
-          <span style={{fontFamily:'var(--font-display)',fontSize:12,letterSpacing:'.16em',textTransform:'uppercase',fontWeight:700,color:'var(--orange-500)'}}>{t.dispatch}</span>
-          <a href={C.telHref} style={{border:'none',fontFamily:'var(--font-mono)',fontSize:18,color:'var(--white)'}}>{C.tel}</a>
-          <a href={'mailto:'+C.mail} style={{border:'none',fontSize:14,color:'var(--text-inverse-muted)'}}>{C.mail}</a>
-          <span style={{fontSize:14,color:'var(--text-inverse-muted)'}}>{t.region}</span>
-          <div style={{display:'flex',gap:8,marginTop:6}}>
-            <IconButton icon="phone" label={t.tel} variant="accent" size="sm"/>
-            <IconButton icon="mail" label={t.mail} variant="solid" size="sm"/>
+        <div style={{display:'flex',flexDirection:isMobile?'column':'row',gap:isMobile?32:64}}>
+          {t.footerCols.map(([title,items])=>(
+            <div key={title} style={{display:'flex',flexDirection:'column',gap:12}}>
+              <span style={{fontFamily:'var(--font-display)',fontSize:12,letterSpacing:'.16em',textTransform:'uppercase',fontWeight:700,color:'var(--orange-500)'}}>{title}</span>
+              {items.map(i=>(<a key={i} href="#" onClick={e=>e.preventDefault()} style={{border:'none',fontSize:14,color:'var(--text-inverse-muted)'}}>{i}</a>))}
+            </div>
+          ))}
+          <div style={{display:'flex',flexDirection:'column',gap:10}}>
+            <span style={{fontFamily:'var(--font-display)',fontSize:12,letterSpacing:'.16em',textTransform:'uppercase',fontWeight:700,color:'var(--orange-500)'}}>{t.dispatch}</span>
+            <a href={C.telHref} style={{border:'none',fontFamily:'var(--font-mono)',fontSize:18,color:'var(--white)'}}>{C.tel}</a>
+            <a href={'mailto:'+C.mail} style={{border:'none',fontSize:14,color:'var(--text-inverse-muted)'}}>{C.mail}</a>
+            <span style={{fontSize:14,color:'var(--text-inverse-muted)'}}>{t.region}</span>
+            <div style={{display:'flex',gap:8,marginTop:6}}>
+              <IconButton icon="phone" label={t.tel} variant="accent" size="sm"/>
+              <IconButton icon="mail" label={t.mail} variant="solid" size="sm"/>
+            </div>
           </div>
         </div>
       </div>

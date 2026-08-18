@@ -2514,11 +2514,8 @@ window.SNS_COPY = {
     rights: '© 2026 Superior Nitrogen Service'
   }
 };
-window.SNS_CONTACT = {
-  tel: '403.598.4077',
-  telHref: 'tel:+14035984077',
-  mail: 'info@superiorn2.com'
-};
+// Placeholder only — the real values are decoded and assigned by copy.js, which loads after this bundle.
+window.SNS_CONTACT = { tel: '', telHref: '', mail: '' };
 })(); } catch (e) { __ds_ns.__errors.push({ path: "ui_kits/website/copy.js", error: String((e && e.message) || e) }); }
 
 __ds_ns.Logo = __ds_scope.Logo;
