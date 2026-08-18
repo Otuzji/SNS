@@ -1078,6 +1078,7 @@ function Field({
       display: 'flex',
       flexDirection: 'column',
       gap: 'var(--space-2)',
+      minWidth: 0,
       ...style
     },
     ...rest

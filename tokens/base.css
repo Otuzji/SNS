@@ -1,5 +1,5 @@
 *,*::before,*::after{box-sizing:border-box}
-html,body{max-width:100%;overflow-x:clip}
+html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}
 body{margin:0;font-family:var(--font-body);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text-body);background:var(--surface-page);-webkit-font-smoothing:antialiased;text-wrap:pretty}
 img{max-width:100%}
 h1,h2,h3,h4,h5{font-family:var(--font-display);color:var(--text-strong);margin:0;font-weight:var(--fw-bold);text-wrap:balance}
