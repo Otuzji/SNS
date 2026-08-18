@@ -50,7 +50,7 @@ window.SNS_COPY = {
     cancel:'Cancel',
     toastTitle:'Request sent', toastMsg:'Dispatch will call you shortly.',
     footerBlurb:'Superior Nitrogen Service is a growing leader in providing top quality personnel for the oil and gas industry.',
-    footerCols:[['Company',['About us','Services','News & publications']],['Services',['Project management','Well site supervision','Nitrogen bulk transport']]],
+    footerCols:[['Company',['About us','Services','News & publications']],['Services',['Project management','Supervision - fracturing operations','Supervision - plant and pipeline','Logistic support and management']]],
     rights:'© 2026 Superior Nitrogen Service'
   },
   fr: {
@@ -103,7 +103,7 @@ window.SNS_COPY = {
     cancel:'Annuler',
     toastTitle:'Demande envoyée', toastMsg:'La répartition vous appellera sous peu.',
     footerBlurb:'Superior Nitrogen Service est un chef de file en croissance dans la fourniture de personnel de première qualité pour l’industrie pétrolière et gazière.',
-    footerCols:[['Entreprise',['À propos','Services','Actualités et publications']],['Services',['Gestion de projet','Supervision de site de puits','Transport d’azote en vrac']]],
+    footerCols:[['Entreprise',['À propos','Services','Actualités et publications']],['Services',['Gestion de projet','Supervision — opérations de fracturation','Supervision — usine et pipeline','Soutien et gestion logistique']]],
     rights:'© 2026 Superior Nitrogen Service'
   }
 };
